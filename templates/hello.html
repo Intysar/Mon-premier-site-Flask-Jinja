@@ -1,0 +1,72 @@
+<!--
+<!doctype html> 
+<html lang="fr"> 
+  <head> 
+    <meta charset="utf-8"> 
+    <title>Bonjour Flask</title> 
+  </head> 
+  <body> 
+    <h1>Ça marche ! 
+�
+�
+ </h1> 
+    <p>Cette page est servie par Flask et rendue via Jinja.</p> 
+  </body>
+
+<body>
+   <h1>Bonjour {{ prenom }} 
+�
+�
+ </h1> 
+ 
+  {#<p>Nous sommes le {{ aujourdhui.strftime("%d/%m/%Y") }}.</p>#}
+    {% if aujourdhui %} 
+        <p>Nous sommes le {{ aujourdhui.strftime("%d/%m/%Y") }}.</p> 
+    {% endif %}
+
+  <h2>À voir aujourd'hui :</h2> 
+  <ul> 
+    {% for c in cours %} 
+      <li>{{ c }}</li> 
+    {% endfor %} 
+  </ul> 
+ 
+  {% if cours|length == 0 %} 
+    <em>Rien au programme…</em> 
+  {% else %} 
+    <p>Il y a {{ cours|length }} élément(s) au programme.</p> 
+  {% endif %}
+  
+  partie 4
+  {% if aujourdhui %} 
+    <p>Nous sommes le {{ aujourdhui.strftime("%d/%m/%Y") }}.</p> 
+  {% endif %}
+</body>
+
+</html>
+-->
+
+{% extends "base.html" %} 
+ 
+{% block title %}Salut{% endblock %} 
+ 
+{% block content %} 
+  <h1>Bonjour {{ prenom }} 
+�
+�
+ </h1> 
+  {% if aujourdhui %} 
+    <p>Nous sommes le {{ aujourdhui.strftime("%d/%m/%Y") }}.</p> 
+  {% endif %} 
+  <h2>À voir aujourd'hui :</h2> 
+  <ul> 
+    {% for c in cours %} 
+      <li>{{ c }}</li> 
+    {% endfor %} 
+  </ul> 
+  {% if cours|length == 0 %} 
+    <em>Rien au programme…</em> 
+  {% else %} 
+    <p>Il y a {{ cours|length }} {% if cours|length == 1 %} élément {% else %} éléments {% endif %} au programme.</p> 
+  {% endif %} 
+{% endblock %} 
